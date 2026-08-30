@@ -112,7 +112,7 @@ The plugin and owned theme must resolve to the same commit. Removal must restore
 
 Public release evidence includes a clean desktop, desktop photo behavior, the three Inspector noun types, route/receipt/Undo states, Window Ledger, workspace-board movement, dock and icon surfaces, overview, menu, terminal palette, notification, lock and unlock surfaces, and rollback captures.
 
-The 1.1 interaction gallery comes from passed disposable x86_64 Omarchy run `bxzg552bm4` against public commit `1e4aa8c`. That run produced 35 review frames and passed the exact public add, activate, reduced-motion, update, remove, rollback, and user-data-preservation lifecycle.
+The 1.1 interaction gallery comes from passed disposable x86_64 Omarchy run `9d36kxlcrt` against public runtime commit `4af531c`. That run produced 37 review frames and passed the exact public add, activate, reduced-motion, update, remove, rollback, and user-data-preservation lifecycle. The later documentation commit only packages those unchanged evidence pixels and copy.
 
 A screenshot counts as evidence only when the same scene has an authoritative state assertion. OCR is not a substitute for layer, IPC, compositor, or filesystem postconditions. Stale captures are replaced when the tested behavior or visible surface changes.
 
