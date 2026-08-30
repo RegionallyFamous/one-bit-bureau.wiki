@@ -14,19 +14,25 @@ One-Bit Bureau is a native Omarchy Quattro plugin plus a matching native Omarchy
 | Theme | `themes/one-bit-bureau` |
 | Coordinator | `one-bit-bureau` |
 
-`keepLoaded` is enabled so the desktop, dock, overview, and app-context surfaces keep their models and lifecycle state while panels open and close.
+`keepLoaded` is enabled so the desktop, dock, Inspector, overview, and app-context surfaces keep their models and lifecycle state while panels open and close.
 
 ## Runtime components
 
 ### Desktop service
 
-`components/desktop/` indexes the configured XDG Desktop directory, classifies objects, provides safe local icon and preview sources, stores positions, opens selected objects through Gio, and gates untrusted launchers.
+`components/desktop/` indexes the configured XDG Desktop directory, classifies objects, provides safe local icon and preview sources, stores positions, owns bounded multi-selection, resolves semantic routes, opens selected objects through Gio, and gates untrusted launchers.
 
-The QML layer rejects remote and inline icon schemes. Python helpers enforce no-follow file access, regular-file checks, bounded input sizes, record limits, and deadlines.
+The QML layer rejects remote and inline icon schemes. `desktop-operation` is the structured mutation boundary for inspect, copy, move, Trash, status, and Undo. It enforces local paths, no-follow access, type/count/byte limits, collision-free destinations, atomic private journals, cross-filesystem rollback, and one bounded JSON receipt. Undo requires unchanged regular files proven with filesystem identity, metadata, ownership, and SHA-256.
+
+### Shared Inspector
+
+`components/inspector/` is instantiated exactly once by `Experience.qml`. It normalizes bounded desktop, app, and window contexts and renders Identity, Facts, and Actions without executing payload text. Action IDs and stable object IDs are routed back to the owning desktop, dock, or overview controller, which re-resolves live state before acting.
 
 ### Dock panel
 
-`components/dock/` combines pinned applications with running windows, persists order, owns one output, manages auto-hide, launches or focuses apps, exposes previews, and hosts the icon manager and optional app-switcher HUD.
+`components/dock/` combines pinned applications with running windows, persists order, owns one output, manages auto-hide, launches or deterministically focuses apps, exposes previews, and hosts the Window Ledger, icon manager, and optional app-switcher HUD.
+
+`WindowLedger.js` normalizes live addresses, prunes stale most-recent-window state, and derives active plus current/other-workspace summaries. The explicit list uses validated addresses for Activate and Close; a stale known-running app never falls through to a duplicate launch.
 
 Dock IPC target:
 
@@ -38,7 +44,7 @@ The public coordinator forwards `one-bit-bureau dock ...` to that target.
 
 ### Window overview
 
-`components/overview/` builds a searchable contact sheet from live toplevel metadata, maintains separate active and keyboard-selected states, supports workspace filtering and multi-monitor modes, and exposes settings plus a configurable hot corner.
+`components/overview/` builds a searchable contact sheet from live toplevel metadata, maintains separate active and keyboard-selected states, supports workspace filtering and multi-monitor modes, and exposes settings plus a configurable hot corner. Its workspace board includes only bounded ordinary numeric workspaces; move requests pass a normalized window address and existing workspace to a separated-argument helper and the overview remains open after completion.
 
 Overview IPC target:
 
@@ -117,6 +123,8 @@ The theme path is an ownership-managed link for public installations. Fonts and 
 - Launcher trust is explicit and defaults to Cancel.
 - State readers reject unsafe symlinks, FIFOs, malformed JSON, oversized inputs, and excessive records.
 - Helper processes use bounded deadlines and escalate cancellation when a child refuses to exit.
+- The Trash child has its own timeout and Linux parent-death signal, so cancelling or unloading the QML-owned helper cannot orphan a mutating `gio` process.
+- Filesystem receipts never claim Undo for copies, directories, launcher demotion, Trash, partial batches, changed destinations, or occupied original paths.
 - The icon system is offline.
 - Update refuses a changed origin, dirty checkout, mismatched ownership record, or plugin/theme commit split.
 - Removal refuses to delete an unowned or modified component.
@@ -124,5 +132,7 @@ The theme path is an ownership-managed link for public installations. Fonts and 
 ## Stock Omarchy behavior
 
 One-Bit Bureau does not replace the shell root. Disabling the plugin restores the stock shell without deleting user state. Global Alt+Tab and normal `Super` navigation remain Omarchy-owned.
+
+Wayland does not provide a reliable bridge from the desktop's manual icon drag into the dock's separate layer-shell window. The plugin deliberately keeps native external file drops and same-window semantic routes, and does not claim internal desktop-to-dock dragging.
 
 The project follows Omarchy’s documented theme, background, branding, font, top-bar, and navigation boundaries. The design contract is recorded in [`docs/DIRECTION.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/DIRECTION.md).

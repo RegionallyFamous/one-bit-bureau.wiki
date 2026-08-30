@@ -21,7 +21,8 @@ Experience.qml                 plugin panel composition
 components/active-window/      bar widget
 components/desktop/            desktop service, helpers, object assets, tests
 components/dock/               dock, previews, icon manager, app switcher, tests
-components/overview/           searchable overview and settings
+components/inspector/          shared bounded Inspector surface and tests
+components/overview/           searchable overview, workspace board, and tests
 themes/one-bit-bureau/         native Omarchy theme
 fonts/                         pinned redistributable font binaries and licenses
 branding/                      About, screensaver, and mark derivatives
@@ -60,7 +61,10 @@ This gate covers:
 - Update ownership and commit alignment
 - Coordinator and motion behavior
 - Desktop trust, preview, and path policy
-- Dock model, icon resolution, preview, keyboard, auto-hide, and helper tests
+- Desktop transaction, collision, journal, partial-result, and hash-proven Undo tests
+- Shared Inspector normalization, lifecycle, keyboard, accessibility, and local-icon tests
+- Dock model, Window Ledger, icon resolution, preview, keyboard, auto-hide, and helper tests
+- Overview workspace ordering, occupancy, validated move, Inspector, and action-parity tests
 - App-ID and bounded-state limits
 - Font names and pinned checksums
 - Branding assets
@@ -78,9 +82,10 @@ bash test/omarchy-acceptance.sh
 
 It covers the exact public Git add, adopt, activate, update, and remove lifecycle plus:
 
-- Desktop objects, trusted and untrusted launchers, image previews, drag/drop, and multiple displays
-- Dock seed, pins, ordering, previews, auto-hide, monitor ownership, icons, and optional app switching
-- Overview search, focus, close action, workspace scope, hot corner, and multi-monitor behavior
+- Desktop objects, trusted and untrusted launchers, image previews, multi-selection, named routing, receipts, proven Undo, and multiple displays
+- Desktop, dock-app, and overview-window Inspector states
+- Dock seed, Window Ledger, pins, ordering, previews, auto-hide, monitor ownership, icons, and optional app switching
+- Overview search, focus, close action, workspace board and moves, hot corner, and multi-monitor behavior
 - Top-bar context and settings persistence
 - Keyboard traversal, visible focus, assistive labels, and reduced motion
 - Menu, launcher, clipboard, emoji, notifications, OSD, terminal palette, lock, branding, and unlock preview
@@ -105,7 +110,7 @@ The plugin and owned theme must resolve to the same commit. Removal must restore
 
 ## Visual evidence
 
-Public release evidence includes a clean desktop, desktop photo behavior, dock and icon surfaces, overview, menu, terminal palette, notification, lock and unlock surfaces, and rollback captures.
+Public release evidence includes a clean desktop, desktop photo behavior, the three Inspector noun types, route/receipt/Undo states, Window Ledger, workspace-board movement, dock and icon surfaces, overview, menu, terminal palette, notification, lock and unlock surfaces, and rollback captures.
 
 Current user-facing runtime captures live under [`docs/screenshots/`](https://github.com/RegionallyFamous/one-bit-bureau/tree/main/docs/screenshots). The complete release checklist is [`docs/RELEASE-CHECKLIST.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/RELEASE-CHECKLIST.md).
 

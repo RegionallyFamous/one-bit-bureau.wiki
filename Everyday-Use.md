@@ -9,10 +9,17 @@ The desktop shows the real files and folders from your configured XDG Desktop di
 | Action | Result |
 |---|---|
 | Single click | Select the object |
+| Control-click | Add or remove one object from the selection |
+| Shift-click | Select a visual range from the selection anchor |
+| Control+A | Select up to 64 visible objects |
+| Control+I | Open the selected object's Inspector |
 | Double-click | Open the object |
 | Return | Open the selected object |
 | Click empty desktop space | Clear selection |
-| Drag | Move the object and remember its position |
+| Drag selected objects onto empty ground | Move the group and remember its positions |
+| Drag selected objects onto a folder | Show the exact Move route, then perform it on release |
+| Delete | Move the selection to Trash |
+| Control+Z | Undo the latest unchanged regular-file move when its receipt offers Undo |
 | Right-click | Open the object menu |
 
 Trash, folders, documents, archives, links, launchers, mounted volumes, and safe local images receive purpose-built desktop treatments.
@@ -21,11 +28,23 @@ PNG, JPEG, WebP, and BMP files up to 32 MiB can appear as grayscale desktop prev
 
 Copied `.desktop` launchers remain untrusted unless they came from canonical application directories. One-Bit Bureau asks before trusting or running one, and Cancel is the safe default.
 
+### Routes, receipts, and Undo
+
+A pending route always names its source, verb, and destination before release. Invalid targets remain visible and explain why they cannot accept the selection. Escape cancels an armed route.
+
+Completion, partial failure, and failure appear in a local receipt. Undo is intentionally narrow: it is offered only after a regular-file move when One-Bit Bureau has a durable journal and can prove every destination is unchanged. Copies, folder moves, launcher trust changes, and Trash never make a false Undo promise.
+
+### Inspector
+
+The shared Inspector keeps **Identity**, **Facts**, and **Actions** in the same positions for desktop objects, dock applications, and overview windows. Unavailable actions remain visible with a reason. Destructive Inspector actions require a second activation within four seconds.
+
 ## Dock
 
 The bottom dock launches apps, focuses existing windows, shows running state, previews windows, and remembers pins and order. A fresh installation starts with Files, Chromium, and Foot.
 
-Right-click an app for pinning, window actions, icon choices, and dock settings. The dock can auto-hide and owns one persisted output.
+Right-click an app for **Get Info**, **Show Windows**, pinning, icon choices, and dock settings. Get Info opens the shared Inspector. Show Windows opens a titled Window Ledger with explicit Activate and Close actions.
+
+One icon remains the stable application identity. Its one, two, or three-plus mark and accessible description report active, current-workspace, and other-workspace window state. Primary activation focuses the most-recent surviving window and never launches a duplicate merely because a compositor address went stale.
 
 Set a preferred monitor:
 
@@ -57,11 +76,21 @@ Inside the overview:
 | Type | Filter windows |
 | Space | Preview the selected window |
 | Tab | Change workspace scope |
+| I | Inspect the selected window |
+| Control+Left / Control+Right | Choose an ordinary workspace on the rail |
+| Control+Enter | Show the chosen workspace |
+| Control+Shift+Enter | Move the selected window to the chosen workspace |
 | Enter | Open the selected window |
 | Shift+Q | Close the selected window |
 | Escape | Close the overview |
 
 The overview keeps preview bodies visually stable while keyboard focus moves. The active window has its own double-rule marker.
+
+The workspace board lists existing ordinary numeric workspaces in stable order with active, occupied, and window-count state. Moving a window keeps the overview open while the card re-homes.
+
+## Wayland drag boundary
+
+Desktop icons and the dock live in separate layer-shell windows. A manual desktop-icon drag cannot reliably become a native drop in that other Wayland window, so One-Bit Bureau does not advertise desktop-to-dock internal dragging. Folder, Trash, external local-file, and overview workspace routes are supported because their ownership can be validated.
 
 ## Top bar
 
