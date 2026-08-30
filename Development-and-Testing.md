@@ -1,0 +1,136 @@
+# Development and Testing
+
+One-Bit Bureau is both an Omarchy plugin repository and an Omarchy theme-source repository. That dual role makes source safety, ownership, and exact public lifecycle testing part of the product contract.
+
+## Local development install
+
+From a trusted source checkout:
+
+```bash
+bash setup --local
+```
+
+Local mode copies the plugin and theme into an isolated user installation path. It is for development only and is intentionally distinct from the canonical Git-managed public installation.
+
+Use `one-bit-bureau remove` before changing installation modes.
+
+## Source layout
+
+```text
+Experience.qml                 plugin panel composition
+components/active-window/      bar widget
+components/desktop/            desktop service, helpers, object assets, tests
+components/dock/               dock, previews, icon manager, app switcher, tests
+components/overview/           searchable overview and settings
+themes/one-bit-bureau/         native Omarchy theme
+fonts/                         pinned redistributable font binaries and licenses
+branding/                      About, screensaver, and mark derivatives
+artwork/                       generation masters and deterministic renderers
+shortlink/                     public installer Worker and tests
+tests/                         source, setup, update, and coordinator tests
+test/omarchy-acceptance.sh     disposable-guest graphical acceptance suite
+```
+
+The public theme-source payload must contain ordinary data files only. Symlinks and executable files are release blockers.
+
+## Short installer gate
+
+The Worker dependencies contain executable tools and symlinks, so test them first and remove the generated dependency tree before validating the repository as a theme source:
+
+```bash
+npm --prefix shortlink ci
+npm --prefix shortlink test
+rm -rf shortlink/node_modules
+```
+
+The Worker gate covers generated Cloudflare types, TypeScript, routes, methods, response headers, canonical redirects, exact shell content, shell syntax, mocked Omarchy installation behavior, and already-installed handling.
+
+## Repository static gate
+
+```bash
+bash tests/static.sh
+```
+
+This gate covers:
+
+- Omarchy plugin validation
+- Shell and Python syntax
+- Setup/uninstall round trips and rollback
+- Theme-source ownership modes
+- Update ownership and commit alignment
+- Coordinator and motion behavior
+- Desktop trust, preview, and path policy
+- Dock model, icon resolution, preview, keyboard, auto-hide, and helper tests
+- App-ID and bounded-state limits
+- Font names and pinned checksums
+- Branding assets
+- Strict native theme validation
+- Real Omarchy template rendering
+- Navigation pass-through contracts
+
+## Graphical acceptance
+
+Graphical acceptance runs inside a disposable x86_64 Omarchy guest:
+
+```bash
+bash test/omarchy-acceptance.sh
+```
+
+It covers the exact public Git add, adopt, activate, update, and remove lifecycle plus:
+
+- Desktop objects, trusted and untrusted launchers, image previews, drag/drop, and multiple displays
+- Dock seed, pins, ordering, previews, auto-hide, monitor ownership, icons, and optional app switching
+- Overview search, focus, close action, workspace scope, hot corner, and multi-monitor behavior
+- Top-bar context and settings persistence
+- Keyboard traversal, visible focus, assistive labels, and reduced motion
+- Menu, launcher, clipboard, emoji, notifications, OSD, terminal palette, lock, branding, and unlock preview
+- Disable behavior and stock-shell recovery
+- Exact restoration of prior theme, bar, branding, and selected font state
+
+SVG proofs and wallpaper crops never count as runtime evidence.
+
+## Public lifecycle contract
+
+The release guest starts from the canonical GitHub URL:
+
+```bash
+omarchy plugin add https://github.com/RegionallyFamous/one-bit-bureau.git --yes
+bash "$HOME/.config/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/setup" --adopt-plugin --yes
+one-bit-bureau status
+one-bit-bureau update --yes
+one-bit-bureau remove
+```
+
+The plugin and owned theme must resolve to the same commit. Removal must restore the recorded baseline and leave documented user data intact.
+
+## Visual evidence
+
+Public release evidence includes a clean desktop, desktop photo behavior, dock and icon surfaces, overview, menu, terminal palette, notification, lock and unlock surfaces, and rollback captures.
+
+Current user-facing runtime captures live under [`docs/screenshots/`](https://github.com/RegionallyFamous/one-bit-bureau/tree/main/docs/screenshots). The complete release checklist is [`docs/RELEASE-CHECKLIST.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/RELEASE-CHECKLIST.md).
+
+## Rebuilding artwork
+
+Deterministic render helpers live under `artwork/`:
+
+```bash
+python3 artwork/render-app-icons.py
+python3 artwork/render-bitmap-workbench.py
+python3 artwork/render-branding.py
+python3 artwork/render-crop-proof.py
+```
+
+Generated masters and accepted derivatives must keep their provenance notes. Imported code and font changes require a matching [`THIRD_PARTY_NOTICES.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/THIRD_PARTY_NOTICES.md) update.
+
+## Release blockers
+
+- Plugin/theme validation failure
+- Plugin and theme ending at different commits
+- Public install that does not start from the canonical repository
+- Unsafe source files, symlinks, executables, secrets, or editor debris
+- Stale or misleading preview assets
+- Desktop/dock overlap or invisible input interception
+- Keyboard traps, missing actionable focus, or inaccessible controls
+- Helper processes surviving plugin unload
+- Removal overwriting a later user edit
+- Claims based only on static design proofs
