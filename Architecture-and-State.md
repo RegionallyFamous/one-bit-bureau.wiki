@@ -30,7 +30,7 @@ The desktop exposes a read-only route-state IPC boundary for authoritative accep
 regionallyfamous.one-bit-bureau.desktop
 ```
 
-It reports whether a route is visible and valid plus its bounded reason and summary. It cannot initiate a filesystem action.
+It reports whether a route is visible and valid plus its bounded reason and summary, and retains the most recently resolved route long enough for post-release assertions. It cannot initiate a filesystem action.
 
 ### Shared Inspector
 
