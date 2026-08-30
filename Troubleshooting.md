@@ -123,6 +123,26 @@ one-bit-bureau overview
 
 If that fails, confirm the plugin is enabled and inspect `one-bit-bureau status`. The hot corner can be disabled or moved in overview settings even while the command continues to work.
 
+## The Inspector says an object or window is stale
+
+The Inspector keeps its layout stable when the underlying file, app window, or workspace disappears. Close it and select the live object again. A stale action remains visible but unavailable because One-Bit Bureau re-resolves the target immediately before acting.
+
+## A desktop route is rejected
+
+The routing slip names the selected items, operation, and destination. A refusal usually means the target vanished, is outside the configured Desktop boundary, cannot accept one of the selected object kinds, already contains a colliding name, or the 64-item selection bound was exceeded. No partial action begins when preflight rejects the route.
+
+## A receipt has no Undo button
+
+This is deliberate for Copy, Trash, folders, launchers, partial batches, changed destination files, and occupied original paths. Undo appears only for an unchanged regular-file move with a durable journal and a currently provable reverse operation. The receipt never promises a broader history than the helper can safely reverse.
+
+## The Window Ledger looks stale
+
+Close and reopen it after an application creates or closes a window. One dock icon represents the application; the Ledger represents its current titled windows. Activate and Close revalidate the compositor address, and a vanished known-running window does not fall through to launching a duplicate app.
+
+## The Workspace Board has no destination or refuses a move
+
+The board lists existing ordinary numeric Hyprland workspaces only. It does not invent a workspace, include special scratchpad workspaces, or accept a stale window address. Open the destination workspace once so it exists, reopen Overview, choose it with Control+Left or Control+Right, and use Control+Shift+Enter. The board stays open after a successful move.
+
 ## Font symbols are missing
 
 Departure Mono does not include Omarchy’s Nerd Font symbol set. Use:

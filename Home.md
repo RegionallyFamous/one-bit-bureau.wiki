@@ -1,6 +1,6 @@
 # One-Bit Bureau Wiki
 
-One-Bit Bureau is a one-install Macintosh-inspired experience for Omarchy: real desktop files, a dock, window overview, top-bar application context, theme, wallpaper, icons, fonts, and branding.
+One-Bit Bureau is a one-install Macintosh-inspired experience for Omarchy: real desktop files, one shared Inspector, safe routes and proven Undo, a dock with a Window Ledger, a workspace board, top-bar application context, theme, wallpaper, icons, fonts, and branding.
 
 ![One-Bit Bureau running in a disposable Omarchy guest](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-desktop.png)
 
@@ -26,12 +26,23 @@ bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
 
 The quick installer still uses Omarchy’s validated Git plugin flow and One-Bit Bureau’s explicit trust confirmation. Read [Installation and Trust](Installation-and-Trust) for the complete manual command, setup transaction, paths, permissions, and removal contract.
 
+## How the interaction system works
+
+![The shared Inspector showing identity, facts, launcher trust, and actions for a desktop object](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-inspector-desktop.png)
+
+Select the noun first. The shared Inspector keeps Identity, Facts, and Actions in the same places for desktop objects, dock applications, and overview windows.
+
+![A result receipt after moving two selected files to Projects, with a proven Undo action](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-route-receipt-undo.png)
+
+Every route names its verb and destination before release, reports the result locally, and offers Undo only while reversal is still provable.
+
 ## Project links
 
 - [Source repository](https://github.com/RegionallyFamous/one-bit-bureau)
 - [Latest release](https://github.com/RegionallyFamous/one-bit-bureau/releases/latest)
 - [Installer source](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/shortlink/src/install.sh)
 - [Changelog](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/CHANGELOG.md)
+- [Source-backed 1.2 research backlog](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/ONE-BIT-BUREAU-1.2-RESEARCH-BACKLOG.md)
 - [License and third-party notices](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/THIRD_PARTY_NOTICES.md)
 
 ## What this project is not

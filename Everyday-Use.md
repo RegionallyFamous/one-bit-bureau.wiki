@@ -34,9 +34,13 @@ A pending route always names its source, verb, and destination before release. I
 
 Completion, partial failure, and failure appear in a local receipt. Undo is intentionally narrow: it is offered only after a regular-file move when One-Bit Bureau has a durable journal and can prove every destination is unchanged. Copies, folder moves, launcher trust changes, and Trash never make a false Undo promise.
 
+![A local One-Bit Bureau receipt after moving two selected files to Projects](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-route-receipt-undo.png)
+
 ### Inspector
 
 The shared Inspector keeps **Identity**, **Facts**, and **Actions** in the same positions for desktop objects, dock applications, and overview windows. Unavailable actions remain visible with a reason. Destructive Inspector actions require a second activation within four seconds.
+
+![The shared Inspector showing a desktop launcher’s identity, facts, trust state, and available actions](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-inspector-desktop.png)
 
 ## Dock
 
@@ -45,6 +49,8 @@ The bottom dock launches apps, focuses existing windows, shows running state, pr
 Right-click an app for **Get Info**, **Show Windows**, pinning, icon choices, and dock settings. Get Info opens the shared Inspector. Show Windows opens a titled Window Ledger with explicit Activate and Close actions.
 
 One icon remains the stable application identity. Its one, two, or three-plus mark and accessible description report active, current-workspace, and other-workspace window state. Primary activation focuses the most-recent surviving window and never launches a duplicate merely because a compositor address went stale.
+
+![The Window Ledger listing two titled windows for one application across Workspaces 1 and 2](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-window-ledger.png)
 
 Set a preferred monitor:
 
@@ -87,6 +93,8 @@ Inside the overview:
 The overview keeps preview bodies visually stable while keyboard focus moves. The active window has its own double-rule marker.
 
 The workspace board lists existing ordinary numeric workspaces in stable order with active, occupied, and window-count state. Moving a window keeps the overview open while the card re-homes.
+
+![The workspace board after moving the selected window from Workspace 1 to Workspace 2](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-workspace-board.png)
 
 ## Wayland drag boundary
 

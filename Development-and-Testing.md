@@ -32,7 +32,7 @@ tests/                         source, setup, update, and coordinator tests
 test/omarchy-acceptance.sh     disposable-guest graphical acceptance suite
 ```
 
-The public theme-source payload must contain ordinary data files only. Symlinks and executable files are release blockers.
+The public theme-source payload contains ordinary data files only. Runtime helpers are invoked through explicit interpreters, so symlinks and executable file modes remain release blockers.
 
 ## Short installer gate
 
@@ -111,6 +111,10 @@ The plugin and owned theme must resolve to the same commit. Removal must restore
 ## Visual evidence
 
 Public release evidence includes a clean desktop, desktop photo behavior, the three Inspector noun types, route/receipt/Undo states, Window Ledger, workspace-board movement, dock and icon surfaces, overview, menu, terminal palette, notification, lock and unlock surfaces, and rollback captures.
+
+The 1.1 interaction gallery comes from passed disposable x86_64 Omarchy run `bxzg552bm4` against public commit `1e4aa8c`. That run produced 35 review frames and passed the exact public add, activate, reduced-motion, update, remove, rollback, and user-data-preservation lifecycle.
+
+A screenshot counts as evidence only when the same scene has an authoritative state assertion. OCR is not a substitute for layer, IPC, compositor, or filesystem postconditions. Stale captures are replaced when the tested behavior or visible surface changes.
 
 Current user-facing runtime captures live under [`docs/screenshots/`](https://github.com/RegionallyFamous/one-bit-bureau/tree/main/docs/screenshots). The complete release checklist is [`docs/RELEASE-CHECKLIST.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/RELEASE-CHECKLIST.md).
 

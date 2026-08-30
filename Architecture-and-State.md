@@ -24,6 +24,14 @@ One-Bit Bureau is a native Omarchy Quattro plugin plus a matching native Omarchy
 
 The QML layer rejects remote and inline icon schemes. `desktop-operation` is the structured mutation boundary for inspect, copy, move, Trash, status, and Undo. It enforces local paths, no-follow access, type/count/byte limits, collision-free destinations, atomic private journals, cross-filesystem rollback, and one bounded JSON receipt. Undo requires unchanged regular files proven with filesystem identity, metadata, ownership, and SHA-256.
 
+The desktop exposes a read-only route-state IPC boundary for authoritative acceptance assertions:
+
+```text
+regionallyfamous.one-bit-bureau.desktop
+```
+
+It reports whether a route is visible and valid plus its bounded reason and summary. It cannot initiate a filesystem action.
+
 ### Shared Inspector
 
 `components/inspector/` is instantiated exactly once by `Experience.qml`. It normalizes bounded desktop, app, and window contexts and renders Identity, Facts, and Actions without executing payload text. Action IDs and stable object IDs are routed back to the owning desktop, dock, or overview controller, which re-resolves live state before acting.
@@ -32,7 +40,7 @@ The QML layer rejects remote and inline icon schemes. `desktop-operation` is the
 
 `components/dock/` combines pinned applications with running windows, persists order, owns one output, manages auto-hide, launches or deterministically focuses apps, exposes previews, and hosts the Window Ledger, icon manager, and optional app-switcher HUD.
 
-`WindowLedger.js` normalizes live addresses, prunes stale most-recent-window state, and derives active plus current/other-workspace summaries. The explicit list uses validated addresses for Activate and Close; a stale known-running app never falls through to a duplicate launch.
+`WindowLedger.js` normalizes live addresses, prunes stale most-recent-window state, and derives active plus current/other-workspace summaries. The explicit list uses validated addresses for Activate and Close; a stale known-running app never falls through to a duplicate launch. Focus requests use the current Hyprland Lua dispatcher first, keep the legacy dispatcher as a compatibility fallback, and restore the pointer through a dispatched cursor move.
 
 Dock IPC target:
 
@@ -44,7 +52,7 @@ The public coordinator forwards `one-bit-bureau dock ...` to that target.
 
 ### Window overview
 
-`components/overview/` builds a searchable contact sheet from live toplevel metadata, maintains separate active and keyboard-selected states, supports workspace filtering and multi-monitor modes, and exposes settings plus a configurable hot corner. Its workspace board includes only bounded ordinary numeric workspaces; move requests pass a normalized window address and existing workspace to a separated-argument helper and the overview remains open after completion.
+`components/overview/` builds a searchable contact sheet from live toplevel metadata, maintains separate active and keyboard-selected states, supports workspace filtering and multi-monitor modes, and exposes settings plus a configurable hot corner. It normalizes Quickshell's array-like runtime collections before applying bounded window and workspace limits. Its workspace board includes only existing ordinary numeric workspaces; move requests pass a normalized window address and destination to a shell-interpreted separated-argument helper, use the current Hyprland Lua move dispatcher with a legacy fallback, verify the resulting client state, and keep the overview open after completion.
 
 Overview IPC target:
 
