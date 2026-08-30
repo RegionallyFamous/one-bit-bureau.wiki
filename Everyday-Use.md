@@ -136,7 +136,7 @@ Setup installs both fonts but changes neither the selected font nor terminal con
 
 ## App icons
 
-Open **Manage Icons** from the dock to assign one of twelve One-Bit roles, use automatic matching, restore an app’s full-color native icon, or select a local custom image.
+Open **Manage Icons** from the dock to assign one of 32 One-Bit roles, use automatic matching, restore an app’s full-color native icon, or select a local custom image. Automatic covers all 36 launcher-visible fresh-install apps, keeps uncommon resolvable native icons in grayscale, and uses the authored Application mark instead of a blank when no native icon resolves.
 
 See [Icons and App Associations](Icons-and-App-Associations) for the exact resolution order, CLI commands, state files, and fallback behavior.
 
