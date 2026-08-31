@@ -1,12 +1,12 @@
 # Troubleshooting
 
-Start with:
+Start with the read-only diagnostic:
 
 ```bash
-one-bit-bureau status
+one-bit-bureau doctor
 ```
 
-If that says One-Bit Bureau is not fully installed, use the installation-specific sections below.
+It checks the installation record, plugin and theme ownership, Desktop state, shell IPC, helpers, icons, and optional GTK3 app chrome without changing anything. Use `one-bit-bureau status` for the shorter installation summary. If either reports that One-Bit Bureau is not fully installed, use the installation-specific sections below.
 
 ## Setup reports conflicting standalone plugins
 
@@ -55,7 +55,7 @@ Open **Manage Icons** from the dock and select the app.
 
 - Choose **Automatic** for One-Bit matching plus grayscale fallback.
 - Choose **Native** for the app’s original full-color icon.
-- Pick one of the twelve roles for a manual One-Bit assignment.
+- Pick one of the 32 roles for a manual One-Bit assignment.
 - Choose a local custom file when the app needs its own art.
 
 CLI examples:
@@ -134,6 +134,20 @@ The routing slip names the selected items, operation, and destination. A refusal
 ## A receipt has no Undo button
 
 This is deliberate for Copy, Trash, folders, launchers, partial batches, changed destination files, and occupied original paths. Undo appears only for an unchanged regular-file move with a durable journal and a currently provable reverse operation. The receipt never promises a broader history than the helper can safely reverse.
+
+## Desktop files are off
+
+Your XDG user-directory configuration explicitly maps Desktop to your home directory, which means Desktop files are disabled. One-Bit Bureau keeps that choice and does not recreate `~/Desktop`. Change the Desktop location through your XDG user-directory configuration if you want real files on the desktop, then refresh One-Bit Bureau.
+
+## GTK3 app chrome will not turn off
+
+One-Bit Bureau refuses to restore a backup when its ownership record, hashes, or paths no longer match. Start with `one-bit-bureau doctor`. If you intentionally want to remove the preview and doctor confirms the owned repair is available, run:
+
+```bash
+one-bit-bureau doctor --repair app-chrome-off
+```
+
+GTK4/libadwaita, Qt, Chromium profiles, LibreOffice profiles, packages, and system files are never part of this preview.
 
 ## The Window Ledger looks stale
 

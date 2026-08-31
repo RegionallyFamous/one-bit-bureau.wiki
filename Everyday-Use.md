@@ -13,16 +13,21 @@ The desktop shows the real files and folders from your configured XDG Desktop di
 | Shift-click | Select a visual range from the selection anchor |
 | Control+A | Select up to 64 visible objects |
 | Control+I | Open the selected object's Inspector |
+| Space | Preview the selected file with Omarchy's Quick Look |
+| F2 | Rename one selected item without overwriting an existing name |
 | Double-click | Open the object |
 | Return | Open the selected object |
 | Click empty desktop space | Clear selection |
+| Drag across empty desktop space | Marquee-select every object inside the rectangle |
 | Drag selected objects onto empty ground | Move the group and remember its positions |
 | Drag selected objects onto a folder | Show the exact Move route, then perform it on release |
 | Delete | Move the selection to Trash |
 | Control+Z | Undo the latest unchanged regular-file move when its receipt offers Undo |
 | Right-click | Open the object menu |
 
-Trash, folders, documents, archives, links, launchers, mounted volumes, and safe local images receive purpose-built desktop treatments.
+Trash, folders, documents, archives, links, launchers, mounted volumes, and safe local images receive purpose-built desktop treatments. Trash reports its real empty/full state. Connected volumes expose only the Open, Unmount, or Eject actions the current mount actually supports, and every action revalidates the device before it runs.
+
+If your XDG Desktop is explicitly disabled, One-Bit Bureau leaves it disabled and explains the state on the desktop and in the Desk menu. It never silently invents a replacement `~/Desktop` folder.
 
 PNG, JPEG, WebP, and BMP files up to 32 MiB can appear as grayscale desktop previews. The source file is never rewritten and opens in its original color. Unsupported, oversized, remote, or unsafe image inputs use the authored one-bit picture fallback.
 
@@ -32,7 +37,7 @@ Copied `.desktop` launchers remain untrusted unless they came from canonical app
 
 A pending route always names its source, verb, and destination before release. Invalid targets remain visible and explain why they cannot accept the selection. Escape cancels an armed route.
 
-Completion, partial failure, and failure appear in a local receipt. Undo is intentionally narrow: it is offered only after a regular-file move when One-Bit Bureau has a durable journal and can prove every destination is unchanged. Copies, folder moves, launcher trust changes, and Trash never make a false Undo promise.
+Completion, partial failure, and failure appear in a local receipt. Longer copy and move batches show real item progress and a Cancel action; cancellation waits for the current safe boundary and reports exactly what completed and what did not. Undo is intentionally narrow: it is offered only after a regular-file move when One-Bit Bureau has a durable journal and can prove every destination is unchanged. Copies, folder moves, launcher trust changes, and Trash never make a false Undo promise.
 
 ![A local One-Bit Bureau receipt after moving two selected files to Projects](https://raw.githubusercontent.com/RegionallyFamous/one-bit-bureau/main/docs/screenshots/runtime-route-receipt-undo.png)
 
@@ -102,7 +107,9 @@ Desktop icons and the dock live in separate layer-shell windows. A manual deskto
 
 ## Top bar
 
-One-Bit Bureau places an active-application widget beside the Omarchy menu. The app name is primary; a distinct document or window title is secondary. The rest of Omarchy’s top bar stays intact.
+One-Bit Bureau places a permanent **Desk** menu beside the Omarchy menu. It provides selection-aware Quick Look, Get Info, Rename, Show in Files, Move to Trash, Select All, New Folder, Tidy Desk, Arrange By Name/Kind/Modified, exact layout Undo, and Open Desktop Folder commands. Unavailable commands stay in place and explain why they cannot run.
+
+When an application is active, its name and a distinct document or window title appear in the same top-bar region. The rest of Omarchy’s top bar stays intact.
 
 The widget can be adjusted through Omarchy’s plugin settings:
 
@@ -121,6 +128,27 @@ one-bit-bureau motion full
 ```
 
 Reduced mode removes nonessential transitions from One-Bit Bureau’s dock, overview, previews, and app-context surfaces. It is a One-Bit Bureau setting, not a claim to be a system-wide accessibility preference.
+
+## Diagnostics and optional GTK3 app chrome
+
+Run the read-only system check at any time:
+
+```bash
+one-bit-bureau doctor
+```
+
+Doctor checks installation ownership, plugin discovery, theme alignment, Desktop configuration, shell IPC, helpers, icon assets, and the optional app-chrome state. It makes no changes. The only repair mode is the explicit ownership-safe `one-bit-bureau doctor --repair app-chrome-off` command.
+
+One-Bit Bureau also includes an off-by-default GTK3 preview:
+
+```bash
+one-bit-bureau app-chrome preview
+one-bit-bureau app-chrome on
+one-bit-bureau app-chrome status
+one-bit-bureau app-chrome off
+```
+
+This user-level option affects GTK3 applications only. It does not modify GTK4/libadwaita, Qt, Chromium profiles, LibreOffice profiles, packages, or system files, and `off` restores only settings One-Bit Bureau can still prove it owns.
 
 ## Fonts
 
@@ -159,11 +187,13 @@ o.bind("CTRL + UP", "One-Bit Bureau window overview", hl.dsp.event("regionallyfa
 
 ```text
 one-bit-bureau status
+one-bit-bureau doctor [--repair app-chrome-off]
 one-bit-bureau update [--yes]
 one-bit-bureau remove
 one-bit-bureau overview
 one-bit-bureau dock <IPC-command> [arguments]
 one-bit-bureau motion <reduce|full|status>
+one-bit-bureau app-chrome <preview|on|off|status>
 one-bit-bureau icon <command> [arguments]
 one-bit-bureau font list
 one-bit-bureau font use <krypton|departure>

@@ -72,7 +72,7 @@ They provide surfaces already owned by One-Bit Bureau. Disable them first so the
 - Installs both bundled fonts for the current user and refreshes fontconfig without changing the selected font.
 - Backs up and replaces the user-level Omarchy About and screensaver branding.
 - Installs the `one-bit-bureau` coordinator under `~/.local/bin/`.
-- Creates the already-configured XDG Desktop directory when it does not exist.
+- Creates the configured XDG Desktop directory when it is enabled and missing. If XDG Desktop is explicitly disabled by mapping it to the home directory, setup preserves that state and does not recreate `~/Desktop`.
 
 Setup does not rewrite `XDG_DESKTOP_DIR`, input policy, or Hyprland bindings. Unlock branding ships as theme data and remains an explicit choice in Omarchy’s unlock picker; setup does not run privileged Plymouth or initramfs commands.
 

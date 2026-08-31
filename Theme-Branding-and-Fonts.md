@@ -19,7 +19,7 @@ themes/one-bit-bureau/
 Important files include:
 
 - `colors.toml` — canonical Omarchy palette
-- `backgrounds/` — the 4K Bitmap Workbench wallpaper
+- `backgrounds/` — two 4K Bitmap Workbench wallpapers
 - `preview.png` — wallpaper-only theme-picker preview
 - `shell.toml` and narrow shell overrides — square opaque One-Bit surfaces
 - `hyprland.lua` — square two-pixel borders with no blur, shadow, rounding, or opacity effects
@@ -43,7 +43,7 @@ The strict native theme validator and real Omarchy template renderer are release
 
 ## Wallpaper
 
-Bitmap Workbench 01 is a 3840×2160 two-color raster reduction of a preserved ImageGen master. Large illustrated forms sit around the perimeter, leaving the center, left-side icon lane, and bottom dock zone usable.
+Bitmap Workbench 01 and Cleared Shift are 3840×2160 two-color raster reductions of preserved ImageGen masters. Large illustrated forms sit around the perimeter, leaving the center, icon lane, and bottom dock zone usable across common crops.
 
 The artwork contains no Apple marks, text, logos, copied desktop tiles, fake windows, device silhouettes, gradients, or smooth gray effects.
 
@@ -53,7 +53,7 @@ The artwork contains no Apple marks, text, logos, copied desktop tiles, fake win
 
 Generic folders, documents, archives, links, launchers, Trash, volumes, and unsupported pictures use original raster mini-illustrations. Safe photographs keep a stable grayscale desktop preview while their enclosure and label show selection.
 
-The twelve app-role icons are original One-Bit Bureau art. See [Icons and App Associations](Icons-and-App-Associations) for the runtime resolution rules and [`artwork/APP-ICON-PACK.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/artwork/APP-ICON-PACK.md) for the generation and normalization contract.
+The 32 app-role icons are original One-Bit Bureau art. See [Icons and App Associations](Icons-and-App-Associations) for the runtime resolution rules and [`artwork/APP-ICON-PACK.md`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/artwork/APP-ICON-PACK.md) for the generation and normalization contract.
 
 ## Branding
 
