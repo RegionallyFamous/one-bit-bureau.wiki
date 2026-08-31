@@ -36,7 +36,7 @@ bash "$HOME/.config/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/se
 
 After independently reviewing the source, add `--yes` to the setup command for a noninteractive installation.
 
-If an earlier quick-install attempt stopped after Omarchy added the disabled checkout, rerun the same quick-install command. It recognizes the canonical checkout and completes setup without requiring manual cleanup.
+If an earlier quick-install attempt stopped after Omarchy added the checkout—or reports that the plugin must be installed and disabled—rerun the same quick-install command. It verifies that the checkout is canonical and clean, rescans it into Omarchy, disables it if necessary, updates it, and completes setup without manual removal.
 
 ## Requirements
 

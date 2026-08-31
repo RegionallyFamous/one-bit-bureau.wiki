@@ -96,9 +96,10 @@ SVG proofs and wallpaper crops never count as runtime evidence.
 
 ## Public lifecycle contract
 
-The release guest runs the literal hosted quick-install command inside a real pseudo-terminal, then exercises update and removal:
+The release guest first creates the exact interrupted-install state, runs the literal hosted quick-install command inside a real pseudo-terminal, then exercises update and removal:
 
 ```bash
+omarchy plugin add https://github.com/RegionallyFamous/one-bit-bureau.git --yes
 bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
 one-bit-bureau status
 one-bit-bureau update --yes
