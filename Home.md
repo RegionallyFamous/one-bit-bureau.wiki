@@ -24,7 +24,7 @@ This Wiki holds the detailed material that would slow down the project README. I
 bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
 ```
 
-The quick installer still uses Omarchy’s validated Git plugin flow and One-Bit Bureau’s explicit trust confirmation. Read [Installation and Trust](Installation-and-Trust) for the complete manual command, setup transaction, paths, permissions, and removal contract.
+The quick installer uses Omarchy’s validated Git plugin flow, then installs and activates the matching plugin, theme, fonts, and branding in the same run. Running it is consent to activate unsandboxed code from the canonical repository. Read [Installation and Trust](Installation-and-Trust) for the inspect-first path, complete manual command, setup transaction, paths, permissions, and removal contract.
 
 ## How the interaction system works
 

@@ -11,9 +11,9 @@ bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
 The bootstrap is the checked-in [`shortlink/src/install.sh`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/shortlink/src/install.sh). It does two things:
 
 1. Calls Omarchy’s validated Git plugin installer for the canonical repository.
-2. Runs the matching setup script from that installed checkout with `--adopt-plugin`.
+2. Runs the matching setup script from that installed checkout with `--adopt-plugin --yes`, completing the plugin, theme, font, branding, and command installation in the same invocation.
 
-The default flow does not silently activate unsandboxed code. Setup lists the changes and asks whether you trust and want to activate One-Bit Bureau.
+Running the quick-install command is consent to activate unsandboxed One-Bit Bureau code from the canonical repository. Omarchy still validates the plugin and initially adds it disabled; the bootstrap explicitly explains that temporary state and continues immediately, so its “Enable it later” message is not the end of installation.
 
 ## Inspect before running
 
@@ -35,6 +35,8 @@ bash "$HOME/.config/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/se
 `omarchy plugin add` validates the manifest and installs a disabled Git checkout. The second command verifies that checkout’s identity and origin, presents the trust warning, installs the companion pieces, enables the plugin, and applies the theme.
 
 After independently reviewing the source, add `--yes` to the setup command for a noninteractive installation.
+
+If an earlier quick-install attempt stopped after Omarchy added the disabled checkout, rerun the same quick-install command. It recognizes the canonical checkout and completes setup without requiring manual cleanup.
 
 ## Requirements
 

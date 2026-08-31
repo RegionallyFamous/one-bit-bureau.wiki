@@ -96,11 +96,10 @@ SVG proofs and wallpaper crops never count as runtime evidence.
 
 ## Public lifecycle contract
 
-The release guest starts from the canonical GitHub URL:
+The release guest runs the literal hosted quick-install command inside a real pseudo-terminal, then exercises update and removal:
 
 ```bash
-omarchy plugin add https://github.com/RegionallyFamous/one-bit-bureau.git --yes
-bash "$HOME/.config/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/setup" --adopt-plugin --yes
+bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
 one-bit-bureau status
 one-bit-bureau update --yes
 one-bit-bureau remove
