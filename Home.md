@@ -10,7 +10,7 @@ This Wiki holds the detailed material that would slow down the project README. I
 
 | I want to… | Read |
 |---|---|
-| Install safely or audit the bootstrap | [Installation and Trust](Installation-and-Trust) |
+| Install safely or audit the release | [Installation and Trust](Installation-and-Trust) |
 | Learn the desktop, dock, overview, fonts, and motion controls | [Everyday Use](Everyday-Use) |
 | Change an app icon or understand fallbacks | [Icons and App Associations](Icons-and-App-Associations) |
 | Fix an installation or runtime problem | [Troubleshooting](Troubleshooting) |
@@ -18,13 +18,9 @@ This Wiki holds the detailed material that would slow down the project README. I
 | Inspect theme, wallpaper, branding, and font decisions | [Theme, Branding, and Fonts](Theme-Branding-and-Fonts) |
 | Build, test, or release the project | [Development and Testing](Development-and-Testing) |
 
-## Quick install
+## Verified install
 
-```bash
-bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
-```
-
-The quick installer uses Omarchy’s validated Git plugin flow, then installs and activates the matching plugin, theme, fonts, and branding in the same run. Running it is consent to activate unsandboxed code from the canonical repository. Read [Installation and Trust](Installation-and-Trust) for the inspect-first path, complete manual command, setup transaction, paths, permissions, and removal contract.
+Open [bureau.regionallyfamous.com](https://bureau.regionallyfamous.com/) for the copy-paste installer. It downloads an immutable GitHub Release first, verifies GitHub’s published SHA-256 asset digest, checks the exact bundled tag and commit, and only then installs and activates the matching plugin, theme, fonts, and branding. Read [Installation and Trust](Installation-and-Trust) for the complete trust chain, setup transaction, rollback, paths, permissions, and removal contract.
 
 ## How the interaction system works
 
@@ -40,7 +36,7 @@ Every route names its verb and destination before release, reports the result lo
 
 - [Source repository](https://github.com/RegionallyFamous/one-bit-bureau)
 - [Latest release](https://github.com/RegionallyFamous/one-bit-bureau/releases/latest)
-- [Installer source](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/shortlink/src/install.sh)
+- [Installer source](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/release/install)
 - [Changelog](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/CHANGELOG.md)
 - [Source-backed 1.2 research backlog](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/docs/ONE-BIT-BUREAU-1.2-RESEARCH-BACKLOG.md)
 - [License and third-party notices](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/THIRD_PARTY_NOTICES.md)

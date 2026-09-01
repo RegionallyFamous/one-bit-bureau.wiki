@@ -102,12 +102,9 @@ Update and removal validate this record before mutation.
 
 ## Theme ownership modes
 
-One-Bit Bureau supports two remote installation modes:
+Verified public releases use one owned theme link into the commit-pinned plugin checkout. This removes a second mutable Git fetch from the installation path and guarantees that the theme and plugin resolve to the same verified commit.
 
-- **Source:** Current Omarchy theme-source APIs own a separate canonical source checkout and the installed theme link.
-- **Plugin link:** Earlier compatible Quattro builds use one verified link into the Git-managed plugin checkout.
-
-Both modes require the plugin and theme to resolve to the same commit. Local development uses a copied theme and is deliberately separate from the public remote-install contract.
+Older installations may still have a `source` ownership record created by One-Bit Bureau 1.2.0 or earlier. Update and removal retain compatibility with that recorded mode. Local development uses a copied theme and is deliberately separate from the public release contract.
 
 ## Installed paths
 
@@ -126,6 +123,7 @@ The theme path is an ownership-managed link for public installations. Fonts and 
 
 - No helper runs as root.
 - Setup does not invoke `sudo`, `pkexec`, Plymouth, or initramfs commands.
+- Public installation requires an immutable GitHub Release, verifies its published SHA-256 asset digest before extraction, and validates the bundled full commit before activation.
 - The plugin runs with the current user’s shell privileges.
 - Remote and inline desktop preview/icon URLs are rejected.
 - Launcher trust is explicit and defaults to Cancel.

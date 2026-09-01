@@ -28,6 +28,8 @@ fonts/                         pinned redistributable font binaries and licenses
 branding/                      About, screensaver, and mark derivatives
 artwork/                       generation masters and deterministic renderers
 shortlink/                     public installer Worker and tests
+release/                       verified local release installer
+scripts/build-release-artifact immutable release archive builder
 tests/                         source, setup, update, and coordinator tests
 test/omarchy-acceptance.sh     disposable-guest graphical acceptance suite
 ```
@@ -44,7 +46,7 @@ npm --prefix shortlink test
 rm -rf shortlink/node_modules
 ```
 
-The Worker gate covers generated Cloudflare types, TypeScript, routes, methods, response headers, canonical redirects, exact shell content, shell syntax, mocked Omarchy installation behavior, and already-installed handling.
+The Worker gate covers generated Cloudflare types, TypeScript, routes, methods, response headers, canonical redirects, the retired shell endpoints, verified release presentation, tamper rejection, rollback, and already-installed handling.
 
 ## Repository static gate
 
@@ -96,17 +98,9 @@ SVG proofs and wallpaper crops never count as runtime evidence.
 
 ## Public lifecycle contract
 
-The release guest first creates the exact interrupted-install state, runs the literal hosted quick-install command inside a real pseudo-terminal, then exercises update and removal:
+The release guest downloads the exact version’s GitHub release record, requires `immutable: true`, verifies the archive against the published SHA-256 asset digest, stages the recorded commit from the bundled tag, and runs the verified local installer. It repeats installation from an exact disabled checkout to cover interrupted-install recovery, then exercises `one-bit-bureau status`, `one-bit-bureau update --yes`, and `one-bit-bureau remove`.
 
-```bash
-omarchy plugin add https://github.com/RegionallyFamous/one-bit-bureau.git --yes
-bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
-one-bit-bureau status
-one-bit-bureau update --yes
-one-bit-bureau remove
-```
-
-The plugin and owned theme must resolve to the same commit. Removal must restore the recorded baseline and leave documented user data intact.
+The plugin and owned theme must resolve to the immutable release commit. Removal must restore the recorded baseline and leave documented user data intact. A changed digest, mutable release, mismatched tag, different commit, dirty checkout, or setup failure must stop before activation and roll back any checkout created by that transaction.
 
 ## Visual evidence
 
@@ -136,6 +130,7 @@ Generated masters and accepted derivatives must keep their provenance notes. Imp
 - Plugin/theme validation failure
 - Plugin and theme ending at different commits
 - Public install that does not start from the canonical repository
+- Mutable release, missing asset digest, digest mismatch, or tag/commit mismatch
 - Unsafe source files, symlinks, executables, secrets, or editor debris
 - Stale or misleading preview assets
 - Desktop/dock overlap or invisible input interception

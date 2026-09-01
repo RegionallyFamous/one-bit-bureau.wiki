@@ -2,41 +2,32 @@
 
 One-Bit Bureau installs a shell plugin and its matching theme, fonts, branding, command, and user state as one owned package. It requires a current Omarchy Quattro installation.
 
-## Quick install
+## Verified install
+
+Open [bureau.regionallyfamous.com](https://bureau.regionallyfamous.com/) or the repository [README](https://github.com/RegionallyFamous/one-bit-bureau#install), then paste the complete **Verified install** block into an Omarchy terminal.
+
+The command is intentionally longer than the retired remote-shell shortcut. It performs five visible stages in order:
+
+1. Downloads the GitHub release record to a temporary file without executing it.
+2. Requires the requested version to be a published immutable GitHub Release.
+3. Reads the release asset’s published SHA-256 digest, downloads the archive, and rejects any mismatch.
+4. Extracts a commit-pinned Git bundle and verifies the bundled tag, full commit, manifest identity, version, and canonical origin.
+5. Runs the now-local installer, which validates the staged plugin with Omarchy before installing the matching theme, fonts, branding, command, and plugin state.
+
+Nothing downloaded is piped directly into a shell. The former `/install` and `/i` shell endpoints return `410 Gone` so old commands fail closed instead of silently preserving the unsafe path.
+
+## Audit before activation
+
+The installer source is [`release/install`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/release/install), the release-packaging source is [`scripts/build-release-artifact`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/scripts/build-release-artifact), and every release publishes `SHA256SUMS` beside the archive.
+
+GitHub automatically creates a cryptographic release attestation when an immutable release is published. An authenticated GitHub CLI can inspect the release and downloaded asset:
 
 ```bash
-bash <(curl -fsSL https://bureau.regionallyfamous.com/install)
+gh release verify v1.2.1 --repo RegionallyFamous/one-bit-bureau
+gh release verify-asset v1.2.1 /path/to/one-bit-bureau-v1.2.1.tar.gz --repo RegionallyFamous/one-bit-bureau
 ```
 
-The bootstrap is the checked-in [`shortlink/src/install.sh`](https://github.com/RegionallyFamous/one-bit-bureau/blob/main/shortlink/src/install.sh). It does two things:
-
-1. Calls Omarchy’s validated Git plugin installer for the canonical repository.
-2. Runs the matching setup script from that installed checkout with `--adopt-plugin --yes`, completing the plugin, theme, font, branding, and command installation in the same invocation.
-
-Running the quick-install command is consent to activate unsandboxed One-Bit Bureau code from the canonical repository. Omarchy still validates the plugin and initially adds it disabled; the bootstrap explicitly explains that temporary state and continues immediately, so its “Enable it later” message is not the end of installation.
-
-## Inspect before running
-
-```bash
-curl -fsSL https://bureau.regionallyfamous.com/install
-```
-
-The live response is served from a first-party RegionallyFamous domain. The shortlink Worker has no data bindings, cookies, third-party page assets, or external icon lookup.
-
-## Complete audit-first install
-
-Use these commands when you do not want a fetched bootstrap:
-
-```bash
-omarchy plugin add https://github.com/RegionallyFamous/one-bit-bureau.git --yes
-bash "$HOME/.config/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/setup" --adopt-plugin
-```
-
-`omarchy plugin add` validates the manifest and installs a disabled Git checkout. The second command verifies that checkout’s identity and origin, presents the trust warning, installs the companion pieces, enables the plugin, and applies the theme.
-
-After independently reviewing the source, add `--yes` to the setup command for a noninteractive installation.
-
-If an earlier quick-install attempt stopped after Omarchy added the checkout—or reports that the plugin must be installed and disabled—rerun the same quick-install command. It verifies that the checkout is canonical and clean, rescans it into Omarchy, disables it if necessary, updates it, and completes setup without manual removal.
+If an interrupted attempt left a disabled canonical checkout, the verified installer adopts it only when its full commit is exactly the commit recorded in `RELEASE.json`. A different, dirty, or mutable checkout is refused rather than updated implicitly.
 
 ## Requirements
 
@@ -66,8 +57,7 @@ They provide surfaces already owned by One-Bit Bureau. Disable them first so the
 
 - Installs and enables `io.github.regionallyfamous.one-bit-bureau`.
 - Adds its active-application bar widget after the Omarchy menu.
-- Installs and applies the `one-bit-bureau` theme through Omarchy’s theme-source ownership system when available.
-- Uses a verified plugin-linked theme on earlier compatible Quattro builds.
+- Installs and applies the `one-bit-bureau` theme as an owned link into the same commit-pinned plugin checkout.
 - Places the bar at the top and makes it opaque.
 - Installs both bundled fonts for the current user and refreshes fontconfig without changing the selected font.
 - Backs up and replaces the user-level Omarchy About and screensaver branding.
@@ -84,7 +74,7 @@ Setup records exact ownership under:
 ~/.local/state/omarchy/plugins/io.github.regionallyfamous.one-bit-bureau/install-state.json
 ```
 
-If installation fails after mutation begins, setup rolls back the partial transaction. Removal changes only components that still match the recorded One-Bit Bureau-owned values. A branding file or command edited after installation is preserved instead of being overwritten or deleted.
+The outer installer removes a checkout it created if staging or setup fails. Once setup begins, its state record is written before each owned mutation, so its rollback can restore theme, bar, branding, fonts, command, and plugin state in reverse order. Removal changes only components that still match the recorded One-Bit Bureau-owned values. A branding file or command edited after installation is preserved instead of being overwritten or deleted.
 
 ## Update
 

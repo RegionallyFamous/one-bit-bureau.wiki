@@ -19,7 +19,7 @@ Disable the listed plugin before retrying. One-Bit Bureau refuses enabled copies
 
 These duplicate surfaces One-Bit Bureau already supplies. Setup does not silently disable someone else’s plugin.
 
-## The quick installer says One-Bit Bureau is already installed
+## The verified installer says One-Bit Bureau is already installed
 
 Use:
 
@@ -27,7 +27,7 @@ Use:
 one-bit-bureau update
 ```
 
-If a previous failed attempt left only a disabled canonical plugin checkout and no ownership record, rerunning the quick installer adopts that checkout and resumes setup.
+If a previous failed attempt left only a disabled canonical plugin checkout and no ownership record, rerun the verified install block from the same immutable release. It adopts the checkout only when the origin is canonical, the tree is clean, and its full commit exactly matches the verified release metadata.
 
 ## A plugin, theme, font, branding, or command target already exists
 
