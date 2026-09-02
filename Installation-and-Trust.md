@@ -23,8 +23,8 @@ The installer source is [`release/install`](https://github.com/RegionallyFamous/
 GitHub automatically creates a cryptographic release attestation when an immutable release is published. An authenticated GitHub CLI can inspect the release and downloaded asset:
 
 ```bash
-gh release verify v1.2.1 --repo RegionallyFamous/one-bit-bureau
-gh release verify-asset v1.2.1 /path/to/one-bit-bureau-v1.2.1.tar.gz --repo RegionallyFamous/one-bit-bureau
+gh release verify v1.2.2 --repo RegionallyFamous/one-bit-bureau
+gh release verify-asset v1.2.2 /path/to/one-bit-bureau-v1.2.2.tar.gz --repo RegionallyFamous/one-bit-bureau
 ```
 
 If an interrupted attempt left a disabled canonical checkout, the verified installer adopts it only when its full commit is exactly the commit recorded in `RELEASE.json`. A different, dirty, or mutable checkout is refused rather than updated implicitly.
@@ -41,6 +41,12 @@ One-Bit Bureau relies on the tools supplied by a current Omarchy installation:
 - fontconfig
 
 Run setup as your normal Omarchy user, never as root.
+
+## Runtime containment and local state
+
+Every One-Bit Bureau helper runs through a local controller with an explicit total-runtime budget and separate stdout and stderr byte ceilings. On Linux, an independent subreaper guardian establishes the process boundary before releasing the helper, tracks nested descendants even when they create another session, escalates from `TERM` to `KILL` on a bounded schedule, and reaps the tree before the tracked controller reports completion. Over-budget output is discarded before it reaches the shared QML shell.
+
+Dock choices and desktop positions live only under `~/.config/omarchy/one-bit-bureau/`. One fixed-scope helper opens that private directory through owned no-follow descriptors, rejects symlinks and non-regular or multiply linked files, applies byte/record/key/depth limits, and commits changes with an exclusive private temporary file, file sync, descriptor-relative atomic replacement, and directory sync. The shell does not write these JSON files directly.
 
 ## Conflicting plugins
 
