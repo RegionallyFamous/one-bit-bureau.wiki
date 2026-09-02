@@ -98,7 +98,7 @@ The record includes:
 - Whether prior branding files existed
 - Ownership flags for every installed component
 
-Update and removal validate this record before mutation.
+Update and removal validate this record before mutation. `scripts/one_bit_bureau_secure_io.py` is the shared descriptor-relative boundary used by setup, update, removal, diagnostics, the coordinator, dock/desktop state transactions, and the optional GTK3 preview. Update consumes one bounded record snapshot and binds its final replacement to the snapshot’s SHA-256, preventing a later pathname reopen from silently changing the object that authorized the operation.
 
 ## Theme ownership modes
 
@@ -128,6 +128,8 @@ The theme path is an ownership-managed link for public installations. Fonts and 
 - Remote and inline desktop preview/icon URLs are rejected.
 - Launcher trust is explicit and defaults to Cancel.
 - State readers reject unsafe symlinks, FIFOs, malformed JSON, oversized inputs, and excessive records.
+- Install, command, shell-state, and GTK transactions hold validated no-follow parent descriptors; validate opened owner, type, mode, link count, identity, and hash; use random `O_EXCL` temporary files; atomically replace descriptor-relative names; and `fsync` both files and directories.
+- Ownership JSON is bounded by raw bytes and lexical nesting before parsing, then by depth, nodes, keys, and UTF-8 string bytes. GTK theme inspection is bounded by total bytes, entries, files, directories, and depth, with each pass using a fresh descriptor-relative enumeration handle.
 - Helper processes use bounded deadlines and escalate cancellation when a child refuses to exit.
 - The Trash child has its own timeout and Linux parent-death signal, so cancelling or unloading the QML-owned helper cannot orphan a mutating `gio` process.
 - Filesystem receipts never claim Undo for copies, directories, launcher demotion, Trash, partial batches, changed destinations, or occupied original paths.

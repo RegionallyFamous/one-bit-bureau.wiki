@@ -61,6 +61,8 @@ This gate covers:
 - Setup/uninstall round trips and rollback
 - Theme-source ownership modes
 - Update ownership and commit alignment
+- Descriptor-relative install-state and command transactions, including exact and over-limit inputs, FIFO/symlink/hardlink refusal, identity/hash binding, durable replacement, and rollback
+- GTK settings, backup, state, template, and theme-tree byte/entry/file/directory/depth budgets, including exhausted directory-cursor regression coverage
 - Coordinator and motion behavior
 - Desktop trust, preview, and path policy
 - Desktop transaction, collision, journal, partial-result, and hash-proven Undo tests

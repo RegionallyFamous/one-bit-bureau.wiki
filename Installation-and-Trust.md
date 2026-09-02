@@ -23,8 +23,8 @@ The installer source is [`release/install`](https://github.com/RegionallyFamous/
 GitHub automatically creates a cryptographic release attestation when an immutable release is published. An authenticated GitHub CLI can inspect the release and downloaded asset:
 
 ```bash
-gh release verify v1.2.2 --repo RegionallyFamous/one-bit-bureau
-gh release verify-asset v1.2.2 /path/to/one-bit-bureau-v1.2.2.tar.gz --repo RegionallyFamous/one-bit-bureau
+gh release verify v1.2.4 --repo RegionallyFamous/one-bit-bureau
+gh release verify-asset v1.2.4 /path/to/one-bit-bureau-v1.2.4.tar.gz --repo RegionallyFamous/one-bit-bureau
 ```
 
 If an interrupted attempt left a disabled canonical checkout, the verified installer adopts it only when its full commit is exactly the commit recorded in `RELEASE.json`. A different, dirty, or mutable checkout is refused rather than updated implicitly.
@@ -82,13 +82,15 @@ Setup records exact ownership under:
 
 The outer installer removes a checkout it created if staging or setup fails. Once setup begins, its state record is written before each owned mutation, so its rollback can restore theme, bar, branding, fonts, command, and plugin state in reverse order. Removal changes only components that still match the recorded One-Bit Bureau-owned values. A branding file or command edited after installation is preserved instead of being overwritten or deleted.
 
+Ownership records, the installed command, and the optional GTK3 preview use one shared transaction layer. It holds no-follow directory descriptors, validates opened objects by owner, type, mode, link count, identity, and recorded hash, writes through random exclusive temporary files, atomically replaces the validated name, and flushes both the file and directory. JSON and GTK theme trees have hard byte, depth, key, node, file, directory, and entry ceilings before their values can drive a mutation. Tree passes enumerate through a fresh descriptor-relative handle, so a platform-specific directory cursor cannot create an incomplete ownership hash. FIFOs, symlinks, hardlinks, oversized files, malformed state, and concurrently replaced objects fail closed.
+
 ## Update
 
 ```bash
 one-bit-bureau update
 ```
 
-Update requires a clean canonical Git checkout. It updates the plugin through Omarchy, updates or reconciles the recorded theme source, verifies that plugin and theme end at the same commit, and reapplies the theme only when it was already active.
+Update requires a clean canonical Git checkout. It reads the ownership record once as a bounded hash-bound snapshot, updates the plugin through Omarchy, updates or reconciles the recorded theme source, verifies that plugin and theme end at the same commit, and reapplies the theme only when it was already active. The command and revised ownership record are replaced only while the exact opened objects still match their recorded identities and hashes.
 
 ## Remove
 
